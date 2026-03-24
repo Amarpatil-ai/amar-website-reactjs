@@ -1,0 +1,188 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String          @id @default(uuid())
+  email        String          @unique
+  passwordHash String          @map("password_hash")
+  role         String          @default("admin") // 'admin', 'office_expense', 'personal_expense'
+  createdAt    DateTime        @default(now()) @map("created_at")
+  updatedAt    DateTime        @updatedAt @map("updated_at")
+  googleFitToken GoogleFitToken?
+}
+
+model Profile {
+  id          String   @id @default(uuid())
+  fullName    String   @map("full_name")
+  title       String
+  tagline     String?
+  bio         String?  @db.Text
+  email       String?
+  phone       String?
+  location    String?
+  linkedIn    String?
+  github      String?
+  twitter     String?
+  photoUrl    String?  @map("photo_url")
+  metrics     Json?    // { projects: 12, cycleTime: "18%", budget: "2M", teamSize: "8-15" }
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+}
+
+model Experience {
+  id          String   @id @default(uuid())
+  company     String
+  role        String
+  period      String
+  description String?  @db.Text
+  achievements Json?   // Array of { text, metric }
+  sortOrder   Int      @default(0) @map("sort_order")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+}
+
+model Project {
+  id          String   @id @default(uuid())
+  title       String
+  client      String?
+  period      String?
+  problem     String   @db.Text
+  approach    String   @db.Text
+  results     String   @db.Text
+  technologies String? @db.Text
+  sortOrder   Int      @default(0) @map("sort_order")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+}
+
+model Skill {
+  id             String   @id @default(uuid())
+  group          String   // Delivery, Agile, Stakeholder, Tools
+  name           String
+  sortOrder      Int      @default(0) @map("sort_order")
+  showOnFrontend Boolean  @default(true) @map("show_on_frontend")
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+}
+
+model Certification {
+  id        String   @id @default(uuid())
+  name      String
+  issuer    String
+  date      String?
+  url       String?
+  sortOrder Int      @default(0) @map("sort_order")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+}
+
+model ResumeVersion {
+  id        String   @id @default(uuid())
+  content   Json     // ResumeSchema
+  createdBy String?  @map("created_by")
+  createdAt DateTime @default(now()) @map("created_at")
+}
+
+model ResumeTemplate {
+  id         String   @id @default(uuid())
+  key        String   @unique // modern, minimal, executive
+  displayName String  @map("display_name")
+  config     Json?    // Template-specific config
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+}
+
+model PublicSettings {
+  id                    String   @id @default("default")
+  activeResumeVersionId String?  @map("active_resume_version_id")
+  activeTemplateKey     String?  @map("active_template_key")
+  updatedAt             DateTime @updatedAt @map("updated_at")
+}
+
+model ContactMessage {
+  id        String   @id @default(uuid())
+  name      String   @map("full_name")
+  email     String
+  subject   String?
+  message   String   @db.Text
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now()) @map("created_at")
+}
+
+model SiteSection {
+  id        String   @id
+  content   Json     // serviceCards: [], education: []
+  updatedAt DateTime @updatedAt @map("updated_at")
+}
+
+model GoogleFitToken {
+  id            String   @id @default(uuid())
+  userId        String   @unique @map("user_id")
+  accessToken   String   @map("access_token")
+  refreshToken  String?  @map("refresh_token")
+  expiresAt     DateTime @map("expires_at")
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("google_fit_tokens")
+}
+
+model Expense {
+  id            String   @id @default(uuid())
+  date          DateTime
+  description   String
+  category      String?  // e.g., Food, Transport, Bills, Entertainment
+  type          String   // 'credit' or 'debit'
+  expenseType   String   @default("office") @map("expense_type") // 'office' or 'personal'
+  amount        Decimal  @db.Decimal(10, 2)
+  balance       Decimal? @db.Decimal(10, 2) // Remaining balance after this transaction
+  officeBalance Decimal? @db.Decimal(10, 2) @map("office_balance") // Office expense balance
+  personalBalance Decimal? @db.Decimal(10, 2) @map("personal_balance") // Personal expense balance
+  notes         String?  @db.Text
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  @@index([date])
+  @@index([expenseType])
+  @@map("expenses")
+}
+
+model BlogPost {
+  id               String        @id @default(uuid())
+  title            String
+  slug             String        @unique
+  excerpt          String?       @db.Text
+  content          String        @db.Text
+  imageUrl         String?       @map("image_url")
+  additionalImages Json?         @map("additional_images") // string[] of image URLs
+  author           String?
+  publishedAt      DateTime      @map("published_at")
+  createdAt        DateTime      @default(now()) @map("created_at")
+  updatedAt        DateTime      @updatedAt @map("updated_at")
+  comments         BlogComment[]
+
+  @@index([publishedAt])
+  @@map("blog_posts")
+}
+
+model BlogComment {
+  id          String   @id @default(uuid())
+  postId      String   @map("post_id")
+  name        String
+  email       String?
+  message     String   @db.Text
+  isApproved  Boolean  @default(true) @map("is_approved")
+  createdAt   DateTime @default(now()) @map("created_at")
+  post        BlogPost @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@index([postId])
+  @@index([createdAt])
+  @@map("blog_comments")
+}

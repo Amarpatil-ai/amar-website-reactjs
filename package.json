@@ -1,0 +1,54 @@
+{
+  "name": "pm-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:api\" \"npm run dev:web\"",
+    "dev:api": "npm run dev -w api",
+    "dev:web": "npm run dev -w web",
+    "build": "npm run build -w @pm-portfolio/shared && npm run build -w web",
+    "build:all": "npm run build -w @pm-portfolio/shared && npm run build -w api && npm run build -w web",
+    "db:migrate": "prisma migrate dev",
+    "db:migrate:prod": "prisma migrate deploy",
+    "db:seed": "prisma db seed",
+    "db:seed-amar": "npx tsx prisma/seed-amar-resume.ts",
+    "db:studio": "prisma studio",
+    "postinstall": "prisma generate",
+    "vercel:check": "node scripts/check-vercel-setup.js",
+    "vercel:check-cli": "node scripts/check-vercel-cli.js",
+    "vercel:secrets": "node scripts/generate-secrets.js",
+    "vercel:setup": "node scripts/setup-vercel-env.js",
+    "vercel:migrate": "bash scripts/vercel-migrate.sh",
+    "vercel:seed": "bash scripts/vercel-seed.sh",
+    "vercel:deploy": "bash scripts/vercel-deploy.sh",
+    "vercel:quick": "bash scripts/quick-deploy.sh",
+    "vercel:install-cli": "npm install -g vercel",
+    "vercel:fix-404": "bash scripts/fix-vercel-404.sh",
+    "cert:add-udemy": "npx tsx scripts/add-udemy-cert.ts",
+    "setup:roles": "npx tsx scripts/setup-user-roles.ts",
+    "create:expense-users": "npx tsx scripts/create-expense-users.ts",
+    "verify:users": "npx tsx scripts/verify-users.ts",
+    "test:login": "npx tsx scripts/test-login.ts"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "dependencies": {
+    "@pm-portfolio/shared": "*",
+    "@prisma/client": "^5.22.0",
+    "@sparticuz/chromium": "^143.0.4",
+    "puppeteer-core": "^24.39.1"
+  },
+  "devDependencies": {
+    "@vercel/node": "^3.0.7",
+    "bcryptjs": "^2.4.3",
+    "concurrently": "^8.2.2",
+    "prisma": "^5.22.0",
+    "tsx": "^4.19.2"
+  },
+  "prisma": {
+    "schema": "prisma/schema.prisma",
+    "seed": "npx tsx prisma/seed.ts"
+  }
+}

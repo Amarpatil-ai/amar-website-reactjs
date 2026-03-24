@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 11px; line-height: 1.45;
+      color: #111; background: #fff;
+      padding: 28px 36px; max-width: 720px; margin: 0 auto;
+    }
+    /* ATS-friendly — no colours, no decorations */
+    .header { border-bottom: 2px solid #111; padding-bottom: 10px; margin-bottom: 14px; }
+    .header h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
+    .header .title { font-size: 12px; color: #444; margin-top: 2px; }
+    .contact-line { font-size: 11px; color: #333; margin-top: 5px; }
+
+    h2 {
+      font-size: 10.5px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.09em;
+      border-bottom: 1px solid #ccc; padding-bottom: 3px;
+      margin: 16px 0 8px; color: #111;
+    }
+    .section { margin-bottom: 4px; }
+
+    .summary-text { font-size: 11px; line-height: 1.55; color: #222; }
+
+    .exp-block { margin-bottom: 12px; }
+    .exp-header { display: flex; justify-content: space-between; align-items: baseline; }
+    .exp-role { font-size: 11.5px; font-weight: 700; color: #111; }
+    .exp-period { font-size: 10.5px; color: #555; font-style: italic; }
+    .exp-company { font-size: 11px; color: #444; margin: 2px 0 5px; font-weight: 600; }
+    .exp-bullets { margin-left: 14px; margin-bottom: 0; }
+    .exp-bullets li { margin-bottom: 2px; font-size: 11px; color: #222; }
+    .exp-bullets li strong { font-weight: 700; }
+
+    .skills-table { width: 100%; border-collapse: collapse; }
+    .skills-table td { vertical-align: top; padding: 2px 6px 2px 0; font-size: 11px; width: 50%; }
+    .skill-name { font-weight: 700; color: #111; }
+
+    .edu-block { margin-bottom: 6px; }
+    .edu-degree { font-size: 11px; font-weight: 700; }
+    .edu-institution { font-size: 11px; color: #444; }
+    .edu-year { font-size: 10.5px; color: #666; }
+
+    .certs-list { margin-left: 14px; }
+    .certs-list li { font-size: 11px; margin-bottom: 3px; color: #222; }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="header">
+    <h1><%= h(profile && profile.fullName || 'Your Name') %></h1>
+    <% if (profile && profile.title) { %><div class="title"><%= h(profile.title) %></div><% } %>
+    <div class="contact-line">
+      <%
+        var parts = [];
+        if (profile && profile.email) parts.push(h(profile.email));
+        if (profile && profile.phone) parts.push(h(profile.phone));
+        if (profile && profile.location) parts.push(h(profile.location));
+      %>
+      <%- parts.join(' &nbsp;|&nbsp; ') %>
+    </div>
+  </div>
+
+  <% if (content.summary) { %>
+  <div class="section">
+    <h2>Summary</h2>
+    <p class="summary-text"><%= h(content.summary) %></p>
+  </div>
+  <% } %>
+
+  <% if (content.experience && content.experience.length > 0) { %>
+  <div class="section">
+    <h2>Experience</h2>
+    <% content.experience.forEach(function(exp) { %>
+    <div class="exp-block">
+      <div class="exp-header">
+        <span class="exp-role"><%= h(exp.role) %></span>
+        <span class="exp-period"><%= h(exp.period) %></span>
+      </div>
+      <div class="exp-company"><%= h(exp.company) %></div>
+      <ul class="exp-bullets">
+        <% (exp.bullets || []).forEach(function(b) { %>
+        <li><%- bh(b.text) %><% if (b.metric) { %> <strong>(<%= h(b.metric) %>)</strong><% } %></li>
+        <% }); %>
+      </ul>
+    </div>
+    <% }); %>
+  </div>
+  <% } %>
+
+  <% if (content.skills && content.skills.length > 0) { %>
+  <div class="section">
+    <h2>Skills</h2>
+    <table class="skills-table">
+      <% for (var i = 0; i < content.skills.length; i += 2) { %>
+      <tr>
+        <td>
+          <span class="skill-name"><%= h(content.skills[i].name) %>: </span>
+          <%= h((content.skills[i].items || []).join(', ')) %>
+        </td>
+        <% if (content.skills[i+1]) { %>
+        <td>
+          <span class="skill-name"><%= h(content.skills[i+1].name) %>: </span>
+          <%= h((content.skills[i+1].items || []).join(', ')) %>
+        </td>
+        <% } else { %><td></td><% } %>
+      </tr>
+      <% } %>
+    </table>
+  </div>
+  <% } %>
+
+  <% if (content.education && content.education.length > 0) { %>
+  <div class="section">
+    <h2>Education</h2>
+    <% content.education.forEach(function(edu) { %>
+    <div class="edu-block">
+      <span class="edu-degree"><%= h(edu.degree) %></span> — <span class="edu-institution"><%= h(edu.institution) %></span><% if (edu.year) { %> <span class="edu-year">(<%= h(edu.year) %>)</span><% } %>
+    </div>
+    <% }); %>
+  </div>
+  <% } %>
+
+  <% if (content.certifications && content.certifications.length > 0) { %>
+  <div class="section">
+    <h2>Certifications</h2>
+    <ul class="certs-list">
+      <% content.certifications.forEach(function(cert) { %>
+      <li><strong><%= h(cert.name) %></strong> — <%= h(cert.issuer) %><% if (cert.date) { %> (<%= h(cert.date) %>)<% } %></li>
+      <% }); %>
+    </ul>
+  </div>
+  <% } %>
+
+</body>
+</html>

@@ -1,0 +1,16 @@
+<svg width="760" height="240" viewBox="0 0 760 240" xmlns="http://www.w3.org/2000/svg" fill="none">
+  <g fill="#FFFFFF">
+    <path d="M70 205L128 58L186 205H157L145 173H111L99 205H70ZM118 150H138L128 123L118 150Z"/>
+    <path d="M128 25L146 60H110L128 25Z"/>
+    <rect x="160" y="82" width="22" height="123" rx="2"/>
+    <path d="M182 82H220C258 82 284 104 284 136C284 168 258 190 220 190H182V166H216C237 166 252 155 252 136C252 117 237 106 216 106H182V82Z"/>
+  </g>
+  <text x="325" y="148"
+        fill="#FFFFFF"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="50"
+        font-weight="600"
+        letter-spacing="1">
+    Amar Patil
+  </text>
+</svg>

@@ -1,0 +1,12 @@
+export { HeroSection } from './HeroSection';
+export { AboutSection } from './AboutSection';
+export { ValuePropositionSection } from './ValuePropositionSection';
+export { KeyAchievementsSection } from './KeyAchievementsSection';
+export { WhatICanDoSection } from './WhatICanDoSection';
+export { SkillsSection } from './SkillsSection';
+export { LeadershipFrameworkSection } from './LeadershipFrameworkSection';
+export { EducationExperienceSection } from './EducationExperienceSection';
+export { RecentWorksSection } from './RecentWorksSection';
+export { TestimonialsSection } from './TestimonialsSection';
+export { BlogSection } from './BlogSection';
+export { ContactSection } from './ContactSection';

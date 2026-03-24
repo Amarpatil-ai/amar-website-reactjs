@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body {
+      font-family: 'Inter', Helvetica, sans-serif;
+      font-size: 12.5px; line-height: 1.55;
+      color: #1e293b; background: #fff;
+      -webkit-font-smoothing: antialiased;
+    }
+    .page { max-width: 870px; margin: 0 auto; background: #fff; }
+
+    /* ── DARK HEADER ── */
+    .header {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 28px 40px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .avatar {
+      width: 76px; height: 76px; border-radius: 50%; flex-shrink: 0;
+      object-fit: cover; border: 3px solid #334155;
+    }
+    .avatar-initial {
+      width: 76px; height: 76px; border-radius: 50%; flex-shrink: 0;
+      background: #1e3a5f; border: 3px solid #334155;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px; font-weight: 700; color: #93c5fd;
+    }
+    .header-info h1 { font-size: 22px; font-weight: 700; color: #f8fafc; letter-spacing: -0.02em; line-height: 1.15; }
+    .header-info .title { font-size: 13px; color: #94a3b8; font-weight: 400; margin-top: 4px; }
+    .contact-bar {
+      display: flex; flex-wrap: wrap; gap: 3px 16px;
+      margin-top: 10px;
+      font-size: 11px; color: #cbd5e1;
+    }
+    .contact-dot { width: 3px; height: 3px; border-radius: 50%; background: #475569; display: inline-block; vertical-align: middle; margin: 0 2px; }
+
+    /* ── BODY ── */
+    .body { padding: 28px 40px 36px; }
+
+    /* ── SECTION ── */
+    .section { margin-bottom: 20px; }
+    .section-title {
+      font-size: 10px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      color: #1e40af;
+      border-bottom: 2px solid #bfdbfe;
+      padding-bottom: 5px; margin-bottom: 12px;
+    }
+
+    /* ── SUMMARY ── */
+    .summary-text { font-size: 12.5px; line-height: 1.7; color: #374151; }
+
+    /* ── EXPERIENCE ── */
+    .exp-block { margin-bottom: 14px; page-break-inside: avoid; }
+    .exp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 4px; margin-bottom: 2px; }
+    .exp-role { font-size: 13px; font-weight: 700; color: #111827; }
+    .exp-period { font-size: 11px; color: #64748b; font-style: italic; }
+    .exp-company { font-size: 12px; font-weight: 500; color: #2563eb; margin-bottom: 6px; }
+    .exp-bullets { list-style: none; }
+    .exp-bullets li {
+      position: relative; padding-left: 14px;
+      font-size: 12px; color: #374151;
+      margin-bottom: 4px; line-height: 1.55;
+    }
+    .exp-bullets li::before { content: '–'; position: absolute; left: 0; color: #93c5fd; font-weight: 700; }
+    .exp-bullets li strong { font-weight: 600; color: #1e293b; }
+
+    /* ── BOTTOM GRID: Skills | Education + Certs ── */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      page-break-inside: avoid;
+    }
+
+    /* ── SKILLS ── */
+    .skill-group { margin-bottom: 10px; }
+    .skill-group-name { font-size: 11px; font-weight: 600; color: #374151; margin-bottom: 5px; }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 3px; }
+    .skill-pill {
+      font-size: 11px; font-weight: 500;
+      background: #eff6ff; color: #1e40af;
+      border-radius: 3px; padding: 2px 7px;
+    }
+
+    /* ── EDUCATION ── */
+    .edu-block { margin-bottom: 10px; page-break-inside: avoid; }
+    .edu-degree { font-size: 12px; font-weight: 600; color: #1e293b; line-height: 1.3; }
+    .edu-institution { font-size: 11px; color: #6b7280; margin-top: 2px; }
+    .edu-year { font-size: 10.5px; color: #9ca3af; }
+
+    /* ── CERTIFICATIONS ── */
+    .cert-item { margin-bottom: 8px; page-break-inside: avoid; }
+    .cert-name { font-size: 12px; font-weight: 600; color: #1e293b; line-height: 1.3; }
+    .cert-issuer { font-size: 11px; color: #6b7280; margin-top: 1px; }
+    .cert-date { font-size: 10.5px; color: #9ca3af; }
+
+    @media print {
+      body { background: #fff; }
+      .page { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- DARK HEADER (full-width — no sidebar overflow issue) -->
+  <header class="header">
+    <% if (profile && profile.photoUrl) { %>
+      <img src="<%= profile.photoUrl %>" alt="" class="avatar" />
+    <% } else { %>
+      <div class="avatar-initial"><%= h((profile && profile.fullName || 'U').charAt(0).toUpperCase()) %></div>
+    <% } %>
+    <div class="header-info">
+      <h1><%= h(profile && profile.fullName || 'Your Name') %></h1>
+      <p class="title"><%= h(profile && profile.title || '') %></p>
+      <div class="contact-bar">
+        <% var contacts = [profile && profile.email, profile && profile.phone, profile && profile.location].filter(Boolean); %>
+        <% contacts.forEach(function(c, i) { %>
+          <% if (i > 0) { %><span class="contact-dot"></span><% } %>
+          <span><%= h(c) %></span>
+        <% }); %>
+      </div>
+    </div>
+  </header>
+
+  <div class="body">
+
+    <!-- SUMMARY -->
+    <% if (content.summary) { %>
+    <section class="section">
+      <div class="section-title">Professional Summary</div>
+      <p class="summary-text"><%= h(content.summary) %></p>
+    </section>
+    <% } %>
+
+    <!-- EXPERIENCE (full-width, flows across pages safely) -->
+    <% if (content.experience && content.experience.length > 0) { %>
+    <section class="section">
+      <div class="section-title">Experience</div>
+      <% content.experience.forEach(function(exp) { %>
+      <div class="exp-block">
+        <div class="exp-header">
+          <span class="exp-role"><%= h(exp.role) %></span>
+          <span class="exp-period"><%= h(exp.period) %></span>
+        </div>
+        <div class="exp-company"><%= h(exp.company) %></div>
+        <ul class="exp-bullets">
+          <% (exp.bullets || []).forEach(function(b) { %>
+          <li><%- bh(b.text) %><% if (b.metric) { %> <strong>(<%= h(b.metric) %>)</strong><% } %></li>
+          <% }); %>
+        </ul>
+      </div>
+      <% }); %>
+    </section>
+    <% } %>
+
+    <!-- SKILLS | EDUCATION + CERTIFICATIONS — compact two-column grid -->
+    <% var hasSkills = content.skills && content.skills.length > 0; %>
+    <% var hasEdu    = content.education && content.education.length > 0; %>
+    <% var hasCerts  = content.certifications && content.certifications.length > 0; %>
+    <% if (hasSkills || hasEdu || hasCerts) { %>
+    <div class="bottom-grid">
+
+      <!-- Skills -->
+      <div>
+        <% if (hasSkills) { %>
+        <section class="section">
+          <div class="section-title">Skills</div>
+          <% content.skills.forEach(function(sg) { %>
+          <div class="skill-group">
+            <div class="skill-group-name"><%= h(sg.name) %></div>
+            <div class="skill-list">
+              <% (sg.items || []).forEach(function(item) { %>
+              <span class="skill-pill"><%= h(item) %></span>
+              <% }); %>
+            </div>
+          </div>
+          <% }); %>
+        </section>
+        <% } %>
+      </div>
+
+      <!-- Education + Certifications -->
+      <div>
+        <% if (hasEdu) { %>
+        <section class="section">
+          <div class="section-title">Education</div>
+          <% content.education.forEach(function(edu) { %>
+          <div class="edu-block">
+            <div class="edu-degree"><%= h(edu.degree) %></div>
+            <div class="edu-institution"><%= h(edu.institution) %></div>
+            <% if (edu.year) { %><div class="edu-year"><%= h(edu.year) %></div><% } %>
+          </div>
+          <% }); %>
+        </section>
+        <% } %>
+        <% if (hasCerts) { %>
+        <section class="section">
+          <div class="section-title">Certifications</div>
+          <% content.certifications.forEach(function(cert) { %>
+          <div class="cert-item">
+            <div class="cert-name"><%= h(cert.name) %></div>
+            <div class="cert-issuer"><%= h(cert.issuer) %></div>
+            <% if (cert.date) { %><div class="cert-date"><%= h(cert.date) %></div><% } %>
+          </div>
+          <% }); %>
+        </section>
+        <% } %>
+      </div>
+
+    </div>
+    <% } %>
+
+  </div>
+</div>
+</body>
+</html>

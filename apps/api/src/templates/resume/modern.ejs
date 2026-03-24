@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      font-size: 12.5px; line-height: 1.6;
+      color: #1f2937; background: #fff;
+      -webkit-font-smoothing: antialiased;
+    }
+    .page { max-width: 870px; margin: 0 auto; display: flex; min-height: 100vh; }
+
+    /* ── LEFT ACCENT STRIP ── */
+    .accent-strip {
+      width: 6px; flex-shrink: 0;
+      background: linear-gradient(to bottom, #0891b2, #0e7490, #164e63);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* ── CONTENT ── */
+    .content { flex: 1; display: flex; flex-direction: column; }
+
+    .header { padding: 32px 44px 28px; border-bottom: 1px solid #f0f4f8; }
+    .header-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+    .header-name h1 {
+      font-size: 30px; font-weight: 700;
+      color: #111827; letter-spacing: -0.02em; line-height: 1.1;
+    }
+    .header-name .title { font-size: 14px; color: #0891b2; font-weight: 500; margin-top: 5px; }
+    .header-photo {
+      width: 72px; height: 72px; border-radius: 10px;
+      object-fit: cover; flex-shrink: 0;
+      border: 2px solid #e0f2fe;
+    }
+    .header-initial {
+      width: 72px; height: 72px; border-radius: 10px; flex-shrink: 0;
+      background: #e0f2fe; color: #0891b2;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px; font-weight: 700;
+    }
+    .header-contact {
+      display: flex; flex-wrap: wrap; gap: 6px 20px;
+      margin-top: 14px; font-size: 12px; color: #6b7280;
+    }
+    .contact-chip {
+      display: flex; align-items: center; gap: 5px;
+    }
+    .contact-chip::before {
+      content: ''; width: 6px; height: 6px;
+      border-radius: 50%; background: #0891b2; flex-shrink: 0;
+    }
+
+    /* ── BODY ── */
+    .body { flex: 1; padding: 28px 44px 40px; }
+
+    .section { margin-bottom: 26px; }
+    .section-title {
+      font-size: 11px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.09em;
+      color: #0891b2;
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 14px;
+    }
+    .section-title::after {
+      content: ''; flex: 1; height: 1.5px; background: #e0f2fe;
+    }
+
+    .summary-text { font-size: 13px; line-height: 1.72; color: #374151; }
+
+    .exp-block { margin-bottom: 18px; page-break-inside: avoid; }
+    .exp-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 2px; }
+    .exp-role { font-size: 13.5px; font-weight: 700; color: #111827; }
+    .exp-period {
+      font-size: 11px; color: #0891b2; font-weight: 600;
+      background: #e0f2fe; border-radius: 20px; padding: 2px 10px;
+    }
+    .exp-company { font-size: 12px; color: #64748b; font-weight: 500; margin-bottom: 7px; }
+    .exp-bullets { margin-left: 0; list-style: none; }
+    .exp-bullets li {
+      position: relative; padding-left: 16px;
+      font-size: 12.5px; color: #374151;
+      margin-bottom: 4px; line-height: 1.55;
+    }
+    .exp-bullets li::before {
+      content: ''; position: absolute; left: 2px; top: 7px;
+      width: 5px; height: 5px; border-radius: 50%;
+      background: #0891b2;
+    }
+    .exp-bullets li strong { font-weight: 600; color: #1e293b; }
+
+    /* ── SKILLS + EDUCATION two-col ── */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-bottom: 26px; }
+
+    .skill-group { margin-bottom: 12px; }
+    .skill-name { font-size: 11px; font-weight: 700; color: #374151; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 5px; }
+    .skill-pills { display: flex; flex-wrap: wrap; gap: 4px; }
+    .skill-pill {
+      background: #f0f9ff; color: #0369a1;
+      border: 1px solid #bae6fd;
+      font-size: 11px; font-weight: 500;
+      border-radius: 4px; padding: 2px 8px;
+    }
+
+    .edu-block { margin-bottom: 12px; }
+    .edu-degree { font-size: 13px; font-weight: 600; color: #111827; }
+    .edu-institution { font-size: 11.5px; color: #6b7280; margin-top: 2px; }
+    .edu-year { font-size: 11px; color: #9ca3af; margin-top: 1px; }
+
+    .certs-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cert-card {
+      border-left: 3px solid #0891b2;
+      background: #f8fafc; padding: 7px 12px;
+      border-radius: 0 4px 4px 0;
+      font-size: 12px; min-width: 200px;
+    }
+    .cert-card .cert-name { font-weight: 600; color: #111827; }
+    .cert-card .cert-meta { font-size: 11px; color: #64748b; margin-top: 2px; }
+
+    @media print { body { background: #fff; } }
+  </style>
+</head>
+<body>
+<div class="page">
+  <div class="accent-strip"></div>
+  <div class="content">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="header-top">
+        <div class="header-name">
+          <h1><%= h(profile && profile.fullName || 'Your Name') %></h1>
+          <% if (profile && profile.title) { %><div class="title"><%= h(profile.title) %></div><% } %>
+        </div>
+        <% if (profile && profile.photoUrl) { %>
+          <img src="<%= profile.photoUrl %>" alt="" class="header-photo" />
+        <% } else { %>
+          <div class="header-initial"><%= h((profile && profile.fullName || 'U').charAt(0).toUpperCase()) %></div>
+        <% } %>
+      </div>
+      <div class="header-contact">
+        <% if (profile && profile.email) { %><span class="contact-chip"><%= h(profile.email) %></span><% } %>
+        <% if (profile && profile.phone) { %><span class="contact-chip"><%= h(profile.phone) %></span><% } %>
+        <% if (profile && profile.location) { %><span class="contact-chip"><%= h(profile.location) %></span><% } %>
+      </div>
+    </header>
+
+    <div class="body">
+
+      <% if (content.summary) { %>
+      <section class="section">
+        <div class="section-title">About</div>
+        <p class="summary-text"><%= h(content.summary) %></p>
+      </section>
+      <% } %>
+
+      <% if (content.experience && content.experience.length > 0) { %>
+      <section class="section">
+        <div class="section-title">Experience</div>
+        <% content.experience.forEach(function(exp) { %>
+        <div class="exp-block">
+          <div class="exp-header">
+            <span class="exp-role"><%= h(exp.role) %></span>
+            <span class="exp-period"><%= h(exp.period) %></span>
+          </div>
+          <div class="exp-company"><%= h(exp.company) %></div>
+          <ul class="exp-bullets">
+            <% (exp.bullets || []).forEach(function(b) { %>
+            <li><%- bh(b.text) %><% if (b.metric) { %> <strong>(<%= h(b.metric) %>)</strong><% } %></li>
+            <% }); %>
+          </ul>
+        </div>
+        <% }); %>
+      </section>
+      <% } %>
+
+      <div class="two-col">
+        <% if (content.skills && content.skills.length > 0) { %>
+        <section class="section" style="margin-bottom:0">
+          <div class="section-title">Skills</div>
+          <% content.skills.forEach(function(sg) { %>
+          <div class="skill-group">
+            <div class="skill-name"><%= h(sg.name) %></div>
+            <div class="skill-pills">
+              <% (sg.items || []).forEach(function(item) { %>
+              <span class="skill-pill"><%= h(item) %></span>
+              <% }); %>
+            </div>
+          </div>
+          <% }); %>
+        </section>
+        <% } %>
+
+        <% if (content.education && content.education.length > 0) { %>
+        <section class="section" style="margin-bottom:0">
+          <div class="section-title">Education</div>
+          <% content.education.forEach(function(edu) { %>
+          <div class="edu-block">
+            <div class="edu-degree"><%= h(edu.degree) %></div>
+            <div class="edu-institution"><%= h(edu.institution) %></div>
+            <% if (edu.year) { %><div class="edu-year"><%= h(edu.year) %></div><% } %>
+          </div>
+          <% }); %>
+        </section>
+        <% } %>
+      </div>
+
+      <% if (content.certifications && content.certifications.length > 0) { %>
+      <section class="section">
+        <div class="section-title">Certifications</div>
+        <div class="certs-wrap">
+          <% content.certifications.forEach(function(cert) { %>
+          <div class="cert-card">
+            <div class="cert-name"><%= h(cert.name) %></div>
+            <div class="cert-meta"><%= h(cert.issuer) %><% if (cert.date) { %> · <%= h(cert.date) %><% } %></div>
+          </div>
+          <% }); %>
+        </div>
+      </section>
+      <% } %>
+
+    </div>
+  </div>
+</div>
+</body>
+</html>
