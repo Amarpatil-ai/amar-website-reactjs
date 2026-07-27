@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { api } from '../../api/client';
 import { useAuth } from '../../context/AuthContext';
+import { useToast } from '../../context/ToastContext';
 
 interface Expense {
   id: string;
@@ -52,6 +53,7 @@ const categories = [
 
 export function ExpenseListPage() {
   const { user } = useAuth();
+  const toast = useToast();
   const [data, setData] = useState<ExpensesResponse | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -61,7 +63,7 @@ export function ExpenseListPage() {
   const [startDate, setStartDate] = useState<string>('');
   const [endDate, setEndDate] = useState<string>('');
   const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(10);
+  const [pageSize, setPageSize] = useState(50);
 
   const load = () => {
     setLoading(true);
@@ -81,6 +83,7 @@ export function ExpenseListPage() {
       })
       .catch((e) => {
         console.error(e);
+        toast.error(e instanceof Error ? e.message : 'Failed to load expenses');
       })
       .finally(() => setLoading(false));
   };

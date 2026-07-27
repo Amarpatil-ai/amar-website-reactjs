@@ -10,6 +10,8 @@ const allNavItems = [
   { path: '/admin/cms', label: 'Website CMS', icon: 'cms', roles: ['admin'] },
   { path: '/admin/blogs', label: 'Blogs', icon: 'blog', roles: ['admin'] },
   { path: '/admin/fitness', label: 'Fitness', icon: 'fitness', roles: ['admin'] },
+  { path: '/admin/expenses', label: 'Daily Expenses', icon: 'accounting', roles: ['admin'] },
+  { path: '/admin/expenses/list', label: 'Expense List', icon: 'accounting', roles: ['admin'] },
   { path: '/admin/expenses/office', label: 'Office Expenses', icon: 'accounting', roles: ['office_expense'] },
   { path: '/admin/expenses/personal', label: 'Personal Expenses', icon: 'accounting', roles: ['personal_expense'] },
   { path: '/admin/expenses/list', label: 'Expense List', icon: 'accounting', roles: ['office_expense', 'personal_expense'] },
@@ -170,17 +172,6 @@ export function AdminLayout() {
   const userRole = user?.role || 'admin';
   const isAdmin = userRole === 'admin';
   const navItems = getNavItemsForRole(userRole);
-  
-  // Redirect admin users away from expense pages
-  const expenseRoutes = ['/admin/expenses', '/admin/expenses/office', '/admin/expenses/personal', '/admin/expenses/list'];
-  const isOnExpenseRoute = expenseRoutes.some(
-    path => location.pathname === path || location.pathname.startsWith(path + '/')
-  );
-  
-  if (!loading && user && isAdmin && isOnExpenseRoute) {
-    // Redirect admin away from expense pages
-    return <Navigate to="/admin" replace />;
-  }
   
   // Redirect non-admin users away from admin-only routes
   const adminOnlyRoutes = ['/admin/profile', '/admin/resumes', '/admin/cms', '/admin/fitness'];

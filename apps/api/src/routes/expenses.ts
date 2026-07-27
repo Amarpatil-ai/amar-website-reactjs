@@ -8,16 +8,6 @@ const prisma = new PrismaClient();
 const router = Router();
 router.use(authMiddleware);
 
-// Block admin users from accessing expense routes
-router.use((req: Request, res: Response, next) => {
-  const userRole = (req as Request & { userRole?: string }).userRole;
-  if (userRole === 'admin') {
-    sendError(res, 'FORBIDDEN', 'Admin users cannot access expense pages', 403);
-    return;
-  }
-  next();
-});
-
 // amount / balance fields come from the frontend as strings when Prisma Decimal
 // values are serialized to JSON — z.coerce.number() handles both string and number inputs.
 const createSchema = z.object({
@@ -83,7 +73,7 @@ router.get('/', async (req: Request, res: Response) => {
       prisma.expense.count({ where }),
       prisma.expense.findMany({
         where,
-        orderBy: { date: 'desc' },
+        orderBy: [{ date: "desc" }, { createdAt: "desc" }],
         ...(usePagination ? { skip, take: limit } : {}),
       }),
     ]);
@@ -92,39 +82,72 @@ router.get('/', async (req: Request, res: Response) => {
 
     // Calculate current balance (sum of all credits - sum of all debits)
     const credits = await prisma.expense.aggregate({
-      where: { ...where, type: 'credit' },
+      where: { ...where, type: "credit" },
       _sum: { amount: true },
     });
 
     const debits = await prisma.expense.aggregate({
-      where: { ...where, type: 'debit' },
+      where: { ...where, type: "debit" },
       _sum: { amount: true },
     });
 
     // Calculate office and personal balances separately
     const officeCredits = await prisma.expense.aggregate({
-      where: { ...where, type: 'credit', expenseType: 'office' },
+      where: { ...where, type: "credit", expenseType: "office" },
       _sum: { amount: true },
     });
 
     const officeDebits = await prisma.expense.aggregate({
-      where: { ...where, type: 'debit', expenseType: 'office' },
+      where: { ...where, type: "debit", expenseType: "office" },
       _sum: { amount: true },
     });
 
     const personalCredits = await prisma.expense.aggregate({
-      where: { ...where, type: 'credit', expenseType: 'personal' },
+      where: { ...where, type: "credit", expenseType: "personal" },
       _sum: { amount: true },
     });
 
     const personalDebits = await prisma.expense.aggregate({
-      where: { ...where, type: 'debit', expenseType: 'personal' },
+      where: { ...where, type: "debit", expenseType: "personal" },
       _sum: { amount: true },
     });
 
-    // Calculate balances separately - no mixing
-    const officeBalance = Number(officeCredits._sum.amount || 0) - Number(officeDebits._sum.amount || 0);
-    const personalBalance = Number(personalCredits._sum.amount || 0) - Number(personalDebits._sum.amount || 0);
+    // Prefer latest running balance on the ledger (matches table Balance column)
+    const [latestOffice, latestPersonal] = await Promise.all([
+      prisma.expense.findFirst({
+        where: { expenseType: "office" },
+        orderBy: [{ date: "desc" }, { createdAt: "desc" }],
+        select: { officeBalance: true, balance: true },
+      }),
+      prisma.expense.findFirst({
+        where: { expenseType: "personal" },
+        orderBy: [{ date: "desc" }, { createdAt: "desc" }],
+        select: { personalBalance: true, balance: true },
+      }),
+    ]);
+
+    const officeBalanceFromLedger =
+      latestOffice?.officeBalance != null
+        ? Number(latestOffice.officeBalance)
+        : latestOffice?.balance != null
+          ? Number(latestOffice.balance)
+          : null;
+    const personalBalanceFromLedger =
+      latestPersonal?.personalBalance != null
+        ? Number(latestPersonal.personalBalance)
+        : latestPersonal?.balance != null
+          ? Number(latestPersonal.balance)
+          : null;
+
+    // Fallback to aggregate only if no ledger balance exists yet
+    const officeBalance =
+      officeBalanceFromLedger ??
+      Number(officeCredits._sum.amount || 0) -
+        Number(officeDebits._sum.amount || 0);
+    const personalBalance =
+      personalBalanceFromLedger ??
+      Number(personalCredits._sum.amount || 0) -
+        Number(personalDebits._sum.amount || 0);
 
     const pagination = usePagination
       ? {
@@ -210,8 +233,8 @@ router.post('/', async (req: Request, res: Response) => {
     // Calculate balance ONLY for the specific expense type (office or personal)
     // No mixing between office and personal expenses
     const lastOfficeExpense = await prisma.expense.findFirst({
-      where: { expenseType: 'office' },
-      orderBy: { date: 'desc' },
+      where: { expenseType: "office" },
+      orderBy: [{ date: "desc" }, { createdAt: "desc" }],
     });
 
     let officeBalance: number;
@@ -244,8 +267,8 @@ router.post('/', async (req: Request, res: Response) => {
 
     // Calculate personal balance
     const lastPersonalExpense = await prisma.expense.findFirst({
-      where: { expenseType: 'personal' },
-      orderBy: { date: 'desc' },
+      where: { expenseType: "personal" },
+      orderBy: [{ date: "desc" }, { createdAt: "desc" }],
     });
 
     let personalBalance: number;
@@ -534,7 +557,18 @@ router.get('/summary', async (req: Request, res: Response) => {
         _count: true,
       });
 
-      const officeBalance = Number(officeCredits._sum.amount || 0) - Number(officeDebits._sum.amount || 0);
+      const latestOffice = await prisma.expense.findFirst({
+        where: { expenseType: "office" },
+        orderBy: [{ date: "desc" }, { createdAt: "desc" }],
+        select: { officeBalance: true, balance: true },
+      });
+      const officeBalance =
+        latestOffice?.officeBalance != null
+          ? Number(latestOffice.officeBalance)
+          : latestOffice?.balance != null
+            ? Number(latestOffice.balance)
+            : Number(officeCredits._sum.amount || 0) -
+              Number(officeDebits._sum.amount || 0);
 
       const expensesByCategory = await prisma.expense.groupBy({
         by: ['category'],
@@ -572,7 +606,18 @@ router.get('/summary', async (req: Request, res: Response) => {
         _count: true,
       });
 
-      const personalBalance = Number(personalCredits._sum.amount || 0) - Number(personalDebits._sum.amount || 0);
+      const latestPersonal = await prisma.expense.findFirst({
+        where: { expenseType: "personal" },
+        orderBy: [{ date: "desc" }, { createdAt: "desc" }],
+        select: { personalBalance: true, balance: true },
+      });
+      const personalBalance =
+        latestPersonal?.personalBalance != null
+          ? Number(latestPersonal.personalBalance)
+          : latestPersonal?.balance != null
+            ? Number(latestPersonal.balance)
+            : Number(personalCredits._sum.amount || 0) -
+              Number(personalDebits._sum.amount || 0);
 
       const expensesByCategory = await prisma.expense.groupBy({
         by: ['category'],

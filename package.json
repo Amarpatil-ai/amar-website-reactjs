@@ -27,6 +27,7 @@
     "cert:add-udemy": "npx tsx scripts/add-udemy-cert.ts",
     "setup:roles": "npx tsx scripts/setup-user-roles.ts",
     "create:expense-users": "npx tsx scripts/create-expense-users.ts",
+    "recover:expenses": "npx tsx scripts/recover-expenses-from-pg18.ts",
     "verify:users": "npx tsx scripts/verify-users.ts",
     "test:login": "npx tsx scripts/test-login.ts"
   },

@@ -171,7 +171,7 @@ const resumeData = {
 };
 
 async function main() {
-  console.log('Seeding Amar Kumar Patil full resume data...');
+  console.log("Seeding Amar Kumar Patil full resume data...");
 
   // 1. Profile
   let profile = await prisma.profile.findFirst();
@@ -192,12 +192,12 @@ async function main() {
       where: { id: profile.id },
       data: profileData,
     });
-    console.log('Updated profile:', profile.fullName);
+    console.log("Updated profile:", profile.fullName);
   } else {
     profile = await prisma.profile.create({
-      data: { ...profileData, id: 'default-profile' },
+      data: { ...profileData, id: "default-profile" },
     });
-    console.log('Created profile:', profile.fullName);
+    console.log("Created profile:", profile.fullName);
   }
 
   // 2. Experience (replace all)
@@ -212,7 +212,7 @@ async function main() {
       sortOrder: 0,
     },
   });
-  console.log('Updated experience (1 entry)');
+  console.log("Updated experience (1 entry)");
 
   // 3. Projects (replace all)
   await prisma.project.deleteMany({});
@@ -231,7 +231,7 @@ async function main() {
       },
     });
   }
-  console.log('Updated projects:', resumeData.projects.length);
+  console.log("Updated projects:", resumeData.projects.length);
 
   // 4. Skills (replace all)
   await prisma.skill.deleteMany({});
@@ -239,11 +239,16 @@ async function main() {
   for (const sg of resumeData.skillGroups) {
     for (const name of sg.items) {
       await prisma.skill.create({
-        data: { group: sg.group, name, sortOrder: sortOrder++, showOnFrontend: true },
+        data: {
+          group: sg.group,
+          name,
+          sortOrder: sortOrder++,
+          showOnFrontend: true,
+        },
       });
     }
   }
-  console.log('Updated skills');
+  console.log("Updated skills");
 
   // 5. SiteSection – service cards and education (for home page)
   const educationForSite = resumeData.education.map((e, i) => ({
@@ -254,16 +259,16 @@ async function main() {
     description: e.description,
   }));
   await prisma.siteSection.upsert({
-    where: { id: 'serviceCards' },
+    where: { id: "serviceCards" },
     update: { content: resumeData.serviceCards as object },
-    create: { id: 'serviceCards', content: resumeData.serviceCards as object },
+    create: { id: "serviceCards", content: resumeData.serviceCards as object },
   });
   await prisma.siteSection.upsert({
-    where: { id: 'education' },
+    where: { id: "education" },
     update: { content: educationForSite as object },
-    create: { id: 'education', content: educationForSite as object },
+    create: { id: "education", content: educationForSite as object },
   });
-  console.log('Updated site CMS (serviceCards, education)');
+  console.log("Updated site CMS (serviceCards, education)");
 
   // 6. Resume version (full resume content)
   const resumeContent: ResumeSchema = {
@@ -284,21 +289,21 @@ async function main() {
     })),
     education: resumeData.education.map((e) => ({
       degree: e.degree,
-      institution: `${e.subtitle}${e.aggregate ? ` - ${e.aggregate}%` : ''}`,
+      institution: `${e.subtitle}${e.aggregate ? ` - ${e.aggregate}%` : ""}`,
       year: e.year,
     })),
     certifications: [
       {
         id: randomUUID(),
-        name: 'Master Node JS & Deno.js, build REST APIs with Node.js, GraphQL APIs, add Authentication, use MongoDB, SQL & much more!',
-        issuer: 'Udemy',
-        date: '2024',
+        name: "Master Node JS & Deno.js, build REST APIs with Node.js, GraphQL APIs, add Authentication, use MongoDB, SQL & much more!",
+        issuer: "Udemy",
+        date: "2024",
       },
       {
         id: randomUUID(),
-        name: 'Advanced Prompt Engineering with ChatGPT',
-        issuer: 'Upgrad Education Private Limited',
-        date: '2025-07-13',
+        name: "Advanced Prompt Engineering with ChatGPT",
+        issuer: "Upgrad Education Private Limited",
+        date: "2025-07-13",
       },
     ],
   };
@@ -312,20 +317,81 @@ async function main() {
   });
 
   await prisma.publicSettings.upsert({
-    where: { id: 'default' },
+    where: { id: "default" },
     update: {
       activeResumeVersionId: resumeVersion.id,
-      activeTemplateKey: 'gradient',
+      activeTemplateKey: "gradient",
     },
     create: {
-      id: 'default',
+      id: "default",
       activeResumeVersionId: resumeVersion.id,
-      activeTemplateKey: 'gradient',
+      activeTemplateKey: "gradient",
     },
   });
-  console.log('Created resume version and set as active');
+  console.log("Created resume version and set as active");
 
-  console.log('\nDone! Amar Kumar Patil full resume data seeded successfully.');
+  // 7. Blog: today's ReactJS + Node.js tech news
+  const reactNodeTodaySlug = "react-nodejs-tech-news-2026-04-30";
+  const reactNodeTodayPublishedAt = new Date("2026-04-30");
+  const reactNodeTodayHeroImage =
+    "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=800&q=80";
+  const reactNodeTodayAdditionalImages = [
+    "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=800&q=80",
+    "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&q=80",
+    "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=800&q=80",
+  ];
+  const reactNodeTodayContent = `
+<p>Today’s developer conversation is centered on one practical goal: build faster with <strong>React</strong> on the frontend and <strong>Node.js</strong> on the backend while keeping apps stable, secure, and easy to scale.</p>
+{{IMAGE_0}}
+<h3>1. React teams are doubling down on performance-first UX</h3>
+<p>React projects are prioritizing lean bundles, route-level code splitting, and smarter data loading patterns. Teams are reducing unnecessary client-side effects and moving more heavy work to server boundaries where possible.</p>
+<p><strong>Why it matters:</strong> Faster first load and better Core Web Vitals directly improve user retention and conversion.</p>
+<h3>2. Node.js backend focus: API reliability and observability</h3>
+<p>Node.js services continue to grow in event-driven and API-heavy workloads. Teams are standardizing request validation, structured logging, and tracing to cut incident resolution time.</p>
+<p><strong>Why it matters:</strong> Better observability means quicker debugging, fewer production surprises, and more predictable releases.</p>
+{{IMAGE_1}}
+<h3>3. Full-stack TypeScript is the default for many teams</h3>
+<p>Across React + Node.js stacks, end-to-end typing with TypeScript, schema validation, and shared contracts is becoming the normal approach for reducing integration bugs between frontend and backend.</p>
+<h3>4. AI-assisted development is now workflow, not experiment</h3>
+<p>Developers are using AI coding assistants for boilerplate, test scaffolding, and refactors, but still enforcing human review for architecture, security-sensitive logic, and release decisions.</p>
+{{IMAGE_2}}
+<h3>5. Practical checklist for this week</h3>
+<ul>
+  <li>Audit one React page for render performance and bundle size.</li>
+  <li>Add request validation and consistent error responses in one Node.js API route.</li>
+  <li>Introduce or tighten shared TypeScript types between client and server.</li>
+  <li>Track one reliability metric (error rate, p95 latency, or failed deploys) in CI/CD.</li>
+</ul>
+<p>React + Node.js remains one of the most productive combinations in 2026. Teams that balance shipping speed with strong engineering guardrails are seeing the biggest gains.</p>
+  `.trim();
+
+  await prisma.blogPost.upsert({
+    where: { slug: reactNodeTodaySlug },
+    update: {
+      title: "Today in Tech: ReactJS + Node.js Trends Developers Should Watch",
+      excerpt:
+        "A concise daily briefing on current ReactJS and Node.js priorities: performance, observability, full-stack TypeScript, and practical AI-assisted delivery.",
+      content: reactNodeTodayContent,
+      imageUrl: reactNodeTodayHeroImage,
+      additionalImages: reactNodeTodayAdditionalImages,
+      author: resumeData.profile.fullName,
+      publishedAt: reactNodeTodayPublishedAt,
+    },
+    create: {
+      title: "Today in Tech: ReactJS + Node.js Trends Developers Should Watch",
+      slug: reactNodeTodaySlug,
+      excerpt:
+        "A concise daily briefing on current ReactJS and Node.js priorities: performance, observability, full-stack TypeScript, and practical AI-assisted delivery.",
+      content: reactNodeTodayContent,
+      imageUrl: reactNodeTodayHeroImage,
+      additionalImages: reactNodeTodayAdditionalImages,
+      author: resumeData.profile.fullName,
+      publishedAt: reactNodeTodayPublishedAt,
+    },
+  });
+  console.log("Created blog post: Today in Tech (ReactJS + Node.js)");
+
+  console.log("\nDone! Amar Kumar Patil full resume data seeded successfully.");
 }
 
 main()

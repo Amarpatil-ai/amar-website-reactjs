@@ -603,9 +603,15 @@ export function ExpensesSection({ defaultExpenseType }: ExpensesSectionProps = {
                       </span>
                     </td>
                     <td className="px-4 py-2 text-right text-sm font-medium">
-                      {exp.balance !== null && exp.balance !== undefined
-                        ? formatCurrency(exp.balance)
-                        : '—'}
+                      {(() => {
+                        const bal =
+                          exp.expenseType === 'office'
+                            ? exp.officeBalance ?? exp.balance
+                            : exp.expenseType === 'personal'
+                              ? exp.personalBalance ?? exp.balance
+                              : exp.balance;
+                        return bal !== null && bal !== undefined ? formatCurrency(Number(bal)) : '—';
+                      })()}
                     </td>
                     <td className="px-4 py-2 text-center">
                       <div className="flex justify-center gap-2">

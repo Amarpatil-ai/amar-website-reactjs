@@ -7,80 +7,106 @@ const prisma = new PrismaClient();
 async function main() {
   // Admin user
   // Remove old admin if it exists
-  await prisma.user.deleteMany({ where: { email: 'admin@example.com' } });
+  await prisma.user.deleteMany({ where: { email: "admin@example.com" } });
 
-  const hashedPassword = await bcrypt.hash('Amar@123', 12);
+  const hashedPassword = await bcrypt.hash("Amar@123", 12);
   const user = await prisma.user.upsert({
-    where: { email: 'amarpatil@gmail.com' },
+    where: { email: "amarpatil@gmail.com" },
     update: { passwordHash: hashedPassword },
     create: {
-      email: 'amarpatil@gmail.com',
+      email: "amarpatil@gmail.com",
       passwordHash: hashedPassword,
     },
   });
-  console.log('Created admin user:', user.email);
+  console.log("Created admin user:", user.email);
 
   // Profile
   const profile = await prisma.profile.upsert({
-    where: { id: 'default-profile' },
+    where: { id: "default-profile" },
     update: {},
     create: {
-      id: 'default-profile',
-      fullName: 'Amar Patil',
-      title: 'Senior Project & Program Manager',
-      tagline: '7+ years delivering cross-functional projects with measurable outcomes',
-      bio: 'Strategic PM with 7+ years of experience driving delivery excellence across technology and product organizations. Expert in Agile methodologies, stakeholder management, and cross-functional team leadership.',
-      email: 'amar@example.com',
-      phone: '+1 (555) 123-4567',
-      location: 'San Francisco, CA',
-      linkedIn: 'https://www.linkedin.com/in/amar-patil-1a285a172/',
-      github: 'https://github.com/amarpatil008008',
+      id: "default-profile",
+      fullName: "Amar Patil",
+      title: "Senior Project & Program Manager",
+      tagline:
+        "7+ years delivering cross-functional projects with measurable outcomes",
+      bio: "Strategic PM with 7+ years of experience driving delivery excellence across technology and product organizations. Expert in Agile methodologies, stakeholder management, and cross-functional team leadership.",
+      email: "amar@example.com",
+      phone: "+1 (555) 123-4567",
+      location: "San Francisco, CA",
+      linkedIn: "https://www.linkedin.com/in/amar-patil-1a285a172/",
+      github: "https://github.com/amarpatil008008",
       photoUrl: null,
       metrics: {
         projects: 12,
-        cycleTimeReduction: '18%',
-        budgetManaged: '$2.5M',
-        teamSize: '8-15',
+        cycleTimeReduction: "18%",
+        budgetManaged: "$2.5M",
+        teamSize: "8-15",
       },
     },
   });
-  console.log('Created profile:', profile.fullName);
+  console.log("Created profile:", profile.fullName);
 
   // Experience
   const experiences = [
     {
-      company: 'TechCorp Inc',
-      role: 'Senior Program Manager',
-      period: '2021 – Present',
-      description: 'Led portfolio of enterprise digital transformation initiatives',
+      company: "TechCorp Inc",
+      role: "Senior Program Manager",
+      period: "2021 – Present",
+      description:
+        "Led portfolio of enterprise digital transformation initiatives",
       achievements: [
-        { text: 'Delivered 12+ cross-functional projects on time and within budget', metric: '95% on-time delivery' },
-        { text: 'Reduced release cycle time by 18% through process optimization', metric: '18% improvement' },
-        { text: 'Managed budgets up to $2.5M across 3 concurrent programs', metric: '$2.5M' },
-        { text: 'Led distributed teams of 8–15 across Engineering, Design, and Product', metric: '8-15 FTE' },
+        {
+          text: "Delivered 12+ cross-functional projects on time and within budget",
+          metric: "95% on-time delivery",
+        },
+        {
+          text: "Reduced release cycle time by 18% through process optimization",
+          metric: "18% improvement",
+        },
+        {
+          text: "Managed budgets up to $2.5M across 3 concurrent programs",
+          metric: "$2.5M",
+        },
+        {
+          text: "Led distributed teams of 8–15 across Engineering, Design, and Product",
+          metric: "8-15 FTE",
+        },
       ],
       sortOrder: 0,
     },
     {
-      company: 'ScaleUp Solutions',
-      role: 'Project Manager',
-      period: '2018 – 2021',
-      description: 'Drove agile delivery for SaaS product teams',
+      company: "ScaleUp Solutions",
+      role: "Project Manager",
+      period: "2018 – 2021",
+      description: "Drove agile delivery for SaaS product teams",
       achievements: [
-        { text: 'Implemented Scrum across 4 teams, improving velocity by 25%', metric: '25% velocity gain' },
-        { text: 'Reduced stakeholder escalation rate by 40%', metric: '40% reduction' },
-        { text: 'Led migration of legacy systems affecting 50K+ users', metric: '50K users' },
+        {
+          text: "Implemented Scrum across 4 teams, improving velocity by 25%",
+          metric: "25% velocity gain",
+        },
+        {
+          text: "Reduced stakeholder escalation rate by 40%",
+          metric: "40% reduction",
+        },
+        {
+          text: "Led migration of legacy systems affecting 50K+ users",
+          metric: "50K users",
+        },
       ],
       sortOrder: 1,
     },
     {
-      company: 'StartupXYZ',
-      role: 'Technical Project Manager',
-      period: '2016 – 2018',
-      description: 'Early-stage PM for B2B platform launch',
+      company: "StartupXYZ",
+      role: "Technical Project Manager",
+      period: "2016 – 2018",
+      description: "Early-stage PM for B2B platform launch",
       achievements: [
-        { text: 'Launched MVP in 6 months with limited resources', metric: '6 months' },
-        { text: 'Established PMO processes from scratch', metric: '0→1' },
+        {
+          text: "Launched MVP in 6 months with limited resources",
+          metric: "6 months",
+        },
+        { text: "Established PMO processes from scratch", metric: "0→1" },
       ],
       sortOrder: 2,
     },
@@ -91,38 +117,47 @@ async function main() {
       data: exp,
     });
   }
-  console.log('Created', experiences.length, 'experience entries');
+  console.log("Created", experiences.length, "experience entries");
 
   // Projects
   const projects = [
     {
-      title: 'Enterprise Platform Modernization',
-      client: 'Fortune 500 Retail',
-      period: '2022 – 2023',
-      problem: 'Legacy e-commerce platform causing 40% longer release cycles and frequent outages affecting 2M+ users.',
-      approach: 'Led discovery and phased migration strategy; established cross-functional squad model; implemented CI/CD and feature flags.',
-      results: 'Reduced deployment time by 60%, zero major outages in 12 months, 30% faster feature delivery.',
-      technologies: 'AWS, Kubernetes, Terraform, Jira',
+      title: "Enterprise Platform Modernization",
+      client: "Fortune 500 Retail",
+      period: "2022 – 2023",
+      problem:
+        "Legacy e-commerce platform causing 40% longer release cycles and frequent outages affecting 2M+ users.",
+      approach:
+        "Led discovery and phased migration strategy; established cross-functional squad model; implemented CI/CD and feature flags.",
+      results:
+        "Reduced deployment time by 60%, zero major outages in 12 months, 30% faster feature delivery.",
+      technologies: "AWS, Kubernetes, Terraform, Jira",
       sortOrder: 0,
     },
     {
-      title: 'Agile Transformation Initiative',
-      client: 'Internal',
-      period: '2021 – 2022',
-      problem: 'Waterfall processes causing 6-month delivery cycles and low team morale.',
-      approach: 'Pilot Scrum with 2 teams; iterated on ceremonies; scaled to 6 teams with tailored metrics.',
-      results: 'Cycle time reduced from 6 months to 6 weeks; NPS improved by 35 points.',
-      technologies: 'Jira, Confluence, Miro',
+      title: "Agile Transformation Initiative",
+      client: "Internal",
+      period: "2021 – 2022",
+      problem:
+        "Waterfall processes causing 6-month delivery cycles and low team morale.",
+      approach:
+        "Pilot Scrum with 2 teams; iterated on ceremonies; scaled to 6 teams with tailored metrics.",
+      results:
+        "Cycle time reduced from 6 months to 6 weeks; NPS improved by 35 points.",
+      technologies: "Jira, Confluence, Miro",
       sortOrder: 1,
     },
     {
-      title: 'Stakeholder Communication Overhaul',
-      client: 'Executive Leadership',
-      period: '2020 – 2021',
-      problem: 'Executive dashboards were manual, delayed, and inconsistent across programs.',
-      approach: 'Designed unified status framework; automated reporting; established cadence and escalation paths.',
-      results: 'Reporting time reduced from 8 hrs/week to 2 hrs; 90% satisfaction from leadership.',
-      technologies: 'Power BI, Jira, Slack',
+      title: "Stakeholder Communication Overhaul",
+      client: "Executive Leadership",
+      period: "2020 – 2021",
+      problem:
+        "Executive dashboards were manual, delayed, and inconsistent across programs.",
+      approach:
+        "Designed unified status framework; automated reporting; established cadence and escalation paths.",
+      results:
+        "Reporting time reduced from 8 hrs/week to 2 hrs; 90% satisfaction from leadership.",
+      technologies: "Power BI, Jira, Slack",
       sortOrder: 2,
     },
   ];
@@ -132,14 +167,43 @@ async function main() {
       data: proj,
     });
   }
-  console.log('Created', projects.length, 'projects');
+  console.log("Created", projects.length, "projects");
 
   // Skills
   const skillGroups = [
-    { group: 'Delivery', items: ['Agile/Scrum', 'Kanban', 'Waterfall', 'Hybrid', 'Release Management', 'Roadmapping'] },
-    { group: 'Stakeholder', items: ['Executive Communication', 'Vendor Management', 'Cross-functional Leadership', 'Conflict Resolution'] },
-    { group: 'Agile', items: ['Sprint Planning', 'Retrospectives', 'Backlog Refinement', 'Velocity Tracking'] },
-    { group: 'Tools', items: ['Jira', 'Confluence', 'Asana', 'MS Project', 'Power BI', 'Miro'] },
+    {
+      group: "Delivery",
+      items: [
+        "Agile/Scrum",
+        "Kanban",
+        "Waterfall",
+        "Hybrid",
+        "Release Management",
+        "Roadmapping",
+      ],
+    },
+    {
+      group: "Stakeholder",
+      items: [
+        "Executive Communication",
+        "Vendor Management",
+        "Cross-functional Leadership",
+        "Conflict Resolution",
+      ],
+    },
+    {
+      group: "Agile",
+      items: [
+        "Sprint Planning",
+        "Retrospectives",
+        "Backlog Refinement",
+        "Velocity Tracking",
+      ],
+    },
+    {
+      group: "Tools",
+      items: ["Jira", "Confluence", "Asana", "MS Project", "Power BI", "Miro"],
+    },
   ];
 
   let sortOrder = 0;
@@ -150,12 +214,24 @@ async function main() {
       });
     }
   }
-  console.log('Created skills');
+  console.log("Created skills");
 
   // Certifications
   const certs = [
-    { name: 'Master Node JS & Deno.js, build REST APIs with Node.js, GraphQL APIs, add Authentication, use MongoDB, SQL & much more!', issuer: 'Udemy', date: '2024', url: null, sortOrder: 0 },
-    { name: 'Advanced Prompt Engineering with ChatGPT', issuer: 'Upgrad Education Private Limited', date: '2025-07-13', url: null, sortOrder: 1 },
+    {
+      name: "Master Node JS & Deno.js, build REST APIs with Node.js, GraphQL APIs, add Authentication, use MongoDB, SQL & much more!",
+      issuer: "Udemy",
+      date: "2024",
+      url: null,
+      sortOrder: 0,
+    },
+    {
+      name: "Advanced Prompt Engineering with ChatGPT",
+      issuer: "Upgrad Education Private Limited",
+      date: "2025-07-13",
+      url: null,
+      sortOrder: 1,
+    },
   ];
 
   for (const c of certs) {
@@ -163,15 +239,15 @@ async function main() {
       data: { ...c, url: c.url || undefined },
     });
   }
-  console.log('Created', certs.length, 'certifications');
+  console.log("Created", certs.length, "certifications");
 
   // Resume templates
   const templates = [
-    { key: 'gradient', displayName: 'Gradient (Brand)', config: {} },
-    { key: 'sidebardark', displayName: 'Sidebar Dark', config: {} },
-    { key: 'modern', displayName: 'Modern', config: {} },
-    { key: 'minimal', displayName: 'Minimal (ATS)', config: {} },
-    { key: 'executive', displayName: 'Executive', config: {} },
+    { key: "gradient", displayName: "Gradient (Brand)", config: {} },
+    { key: "sidebardark", displayName: "Sidebar Dark", config: {} },
+    { key: "modern", displayName: "Modern", config: {} },
+    { key: "minimal", displayName: "Minimal (ATS)", config: {} },
+    { key: "executive", displayName: "Executive", config: {} },
   ];
 
   for (const t of templates) {
@@ -181,47 +257,92 @@ async function main() {
       create: t,
     });
   }
-  console.log('Created resume templates');
+  console.log("Created resume templates");
 
   // Initial resume version
   const resumeContent: ResumeSchema = {
-    summary: 'Senior Project & Program Manager with 7+ years of experience delivering cross-functional projects with measurable outcomes. Proven track record in Agile transformation, stakeholder management, and team leadership. Delivered 12+ projects, reduced cycle time by 18%, managed budgets up to $2.5M, led teams of 8–15.',
+    summary:
+      "Senior Project & Program Manager with 7+ years of experience delivering cross-functional projects with measurable outcomes. Proven track record in Agile transformation, stakeholder management, and team leadership. Delivered 12+ projects, reduced cycle time by 18%, managed budgets up to $2.5M, led teams of 8–15.",
     experience: [
       {
-        id: '1',
-        company: 'TechCorp Inc',
-        role: 'Senior Program Manager',
-        period: '2021 – Present',
+        id: "1",
+        company: "TechCorp Inc",
+        role: "Senior Program Manager",
+        period: "2021 – Present",
         bullets: [
-          { text: 'Delivered 12+ cross-functional projects on time and within budget', metric: '95% on-time delivery' },
-          { text: 'Reduced release cycle time by 18% through process optimization', metric: '18% improvement' },
-          { text: 'Managed budgets up to $2.5M across 3 concurrent programs', metric: '$2.5M' },
-          { text: 'Led distributed teams of 8–15 across Engineering, Design, and Product', metric: '8-15 FTE' },
+          {
+            text: "Delivered 12+ cross-functional projects on time and within budget",
+            metric: "95% on-time delivery",
+          },
+          {
+            text: "Reduced release cycle time by 18% through process optimization",
+            metric: "18% improvement",
+          },
+          {
+            text: "Managed budgets up to $2.5M across 3 concurrent programs",
+            metric: "$2.5M",
+          },
+          {
+            text: "Led distributed teams of 8–15 across Engineering, Design, and Product",
+            metric: "8-15 FTE",
+          },
         ],
       },
       {
-        id: '2',
-        company: 'ScaleUp Solutions',
-        role: 'Project Manager',
-        period: '2018 – 2021',
+        id: "2",
+        company: "ScaleUp Solutions",
+        role: "Project Manager",
+        period: "2018 – 2021",
         bullets: [
-          { text: 'Implemented Scrum across 4 teams, improving velocity by 25%', metric: '25% velocity gain' },
-          { text: 'Reduced stakeholder escalation rate by 40%', metric: '40% reduction' },
+          {
+            text: "Implemented Scrum across 4 teams, improving velocity by 25%",
+            metric: "25% velocity gain",
+          },
+          {
+            text: "Reduced stakeholder escalation rate by 40%",
+            metric: "40% reduction",
+          },
         ],
       },
     ],
     skills: [
-      { id: '1', name: 'Delivery', items: ['Agile/Scrum', 'Kanban', 'Release Management', 'Roadmapping'] },
-      { id: '2', name: 'Stakeholder', items: ['Executive Communication', 'Cross-functional Leadership'] },
-      { id: '3', name: 'Tools', items: ['Jira', 'Confluence', 'MS Project', 'Power BI'] },
+      {
+        id: "1",
+        name: "Delivery",
+        items: ["Agile/Scrum", "Kanban", "Release Management", "Roadmapping"],
+      },
+      {
+        id: "2",
+        name: "Stakeholder",
+        items: ["Executive Communication", "Cross-functional Leadership"],
+      },
+      {
+        id: "3",
+        name: "Tools",
+        items: ["Jira", "Confluence", "MS Project", "Power BI"],
+      },
     ],
     education: [
-      { degree: 'MBA', institution: 'University of California', year: '2015' },
-      { degree: 'B.S. Computer Science', institution: 'State University', year: '2012' },
+      { degree: "MBA", institution: "University of California", year: "2015" },
+      {
+        degree: "B.S. Computer Science",
+        institution: "State University",
+        year: "2012",
+      },
     ],
     certifications: [
-      { id: '1', name: 'Master Node JS & Deno.js, build REST APIs with Node.js, GraphQL APIs, add Authentication, use MongoDB, SQL & much more!', issuer: 'Udemy', date: '2024' },
-      { id: '2', name: 'Advanced Prompt Engineering with ChatGPT', issuer: 'Upgrad Education Private Limited', date: '2025-07-13' },
+      {
+        id: "1",
+        name: "Master Node JS & Deno.js, build REST APIs with Node.js, GraphQL APIs, add Authentication, use MongoDB, SQL & much more!",
+        issuer: "Udemy",
+        date: "2024",
+      },
+      {
+        id: "2",
+        name: "Advanced Prompt Engineering with ChatGPT",
+        issuer: "Upgrad Education Private Limited",
+        date: "2025-07-13",
+      },
     ],
   };
 
@@ -231,52 +352,90 @@ async function main() {
       createdBy: user.id,
     },
   });
-  console.log('Created initial resume version');
+  console.log("Created initial resume version");
 
   // Public settings
   await prisma.publicSettings.upsert({
-    where: { id: 'default' },
+    where: { id: "default" },
     update: {
       activeResumeVersionId: resumeVersion.id,
-      activeTemplateKey: 'gradient',
+      activeTemplateKey: "gradient",
     },
     create: {
-      id: 'default',
+      id: "default",
       activeResumeVersionId: resumeVersion.id,
-      activeTemplateKey: 'gradient',
+      activeTemplateKey: "gradient",
     },
   });
-  console.log('Configured public settings');
+  console.log("Configured public settings");
 
   // Site CMS - service cards and education
   const serviceCards = [
-    { id: '1', icon: 'delivery', title: 'Delivery', description: 'Delivered 12+ cross-functional projects on schedule. Reduced cycle time by 18% through process optimization and agile adoption.' },
-    { id: '2', icon: 'stakeholder', title: 'Stakeholder Management', description: 'Aligned 20+ stakeholders across engineering, product, and business. Built trust through transparent communication and regular updates.' },
-    { id: '3', icon: 'risk', title: 'Risk & Planning', description: 'Proactive RAID management and roadmap planning. Maintained 95%+ project delivery predictability with clear milestones.' },
-    { id: '4', icon: 'execution', title: 'Agile Execution', description: 'Led Scrum and Kanban teams of 8–15. Implemented OKRs and sprint rituals that improved team velocity by 22%.' },
+    {
+      id: "1",
+      icon: "delivery",
+      title: "Delivery",
+      description:
+        "Delivered 12+ cross-functional projects on schedule. Reduced cycle time by 18% through process optimization and agile adoption.",
+    },
+    {
+      id: "2",
+      icon: "stakeholder",
+      title: "Stakeholder Management",
+      description:
+        "Aligned 20+ stakeholders across engineering, product, and business. Built trust through transparent communication and regular updates.",
+    },
+    {
+      id: "3",
+      icon: "risk",
+      title: "Risk & Planning",
+      description:
+        "Proactive RAID management and roadmap planning. Maintained 95%+ project delivery predictability with clear milestones.",
+    },
+    {
+      id: "4",
+      icon: "execution",
+      title: "Agile Execution",
+      description:
+        "Led Scrum and Kanban teams of 8–15. Implemented OKRs and sprint rituals that improved team velocity by 22%.",
+    },
   ];
   const education = [
-    { id: 'e1', title: 'MBA - Operations', period: '2015', subtitle: 'Management Degree', description: 'Specialized in operations and project management. Graduated with distinction.' },
-    { id: 'e2', title: 'B.E. - Computer Science', period: '2012', subtitle: 'Engineering Degree', description: 'Core foundation in software and systems. Active in technical clubs.' },
+    {
+      id: "e1",
+      title: "MBA - Operations",
+      period: "2015",
+      subtitle: "Management Degree",
+      description:
+        "Specialized in operations and project management. Graduated with distinction.",
+    },
+    {
+      id: "e2",
+      title: "B.E. - Computer Science",
+      period: "2012",
+      subtitle: "Engineering Degree",
+      description:
+        "Core foundation in software and systems. Active in technical clubs.",
+    },
   ];
   await prisma.siteSection.upsert({
-    where: { id: 'serviceCards' },
+    where: { id: "serviceCards" },
     update: { content: serviceCards },
-    create: { id: 'serviceCards', content: serviceCards },
+    create: { id: "serviceCards", content: serviceCards },
   });
   await prisma.siteSection.upsert({
-    where: { id: 'education' },
+    where: { id: "education" },
     update: { content: education },
-    create: { id: 'education', content: education },
+    create: { id: "education", content: education },
   });
-  console.log('Created site CMS sections');
+  console.log("Created site CMS sections");
 
   // Blog: one web developer post with inline images ({{IMAGE_0}}, {{IMAGE_1}}, {{IMAGE_2}} in content)
-  const blogSlug = 'getting-started-modern-web-development-2025';
+  const blogSlug = "getting-started-modern-web-development-2025";
   const webDevAdditionalImages = [
-    'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&q=80',
-    'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80',
-    'https://images.unsplash.com/photo-1547658719-da2b51169166?w=800&q=80',
+    "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&q=80",
+    "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80",
+    "https://images.unsplash.com/photo-1547658719-da2b51169166?w=800&q=80",
   ];
   const webDevContent = `
 <p>Modern web development has evolved rapidly. Whether you’re building a portfolio, a SaaS product, or an internal tool, the right stack and practices make a big difference.</p>
@@ -300,31 +459,36 @@ async function main() {
     update: {
       additionalImages: webDevAdditionalImages,
       content: webDevContent,
-      publishedAt: new Date('2025-01-10'),
+      publishedAt: new Date("2025-01-10"),
     },
     create: {
-      title: 'Getting Started with Modern Web Development in 2025',
+      title: "Getting Started with Modern Web Development in 2025",
       slug: blogSlug,
-      excerpt: 'A practical guide to the tools, frameworks, and practices that power today’s web applications—from React and TypeScript to deployment and performance.',
+      excerpt:
+        "A practical guide to the tools, frameworks, and practices that power today’s web applications—from React and TypeScript to deployment and performance.",
       content: webDevContent,
-      imageUrl: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&q=80',
+      imageUrl:
+        "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&q=80",
       additionalImages: webDevAdditionalImages,
-      author: 'Amar Patil',
-      publishedAt: new Date('2025-01-10'),
+      author: "Amar Patil",
+      publishedAt: new Date("2025-01-10"),
     },
   });
-  console.log('Created blog post: Getting Started with Modern Web Development in 2025 (with inline images)');
+  console.log(
+    "Created blog post: Getting Started with Modern Web Development in 2025 (with inline images)",
+  );
 
   // Blog: project roadmap post
   await prisma.blogPost.upsert({
-    where: { slug: 'how-to-build-project-roadmap-that-works' },
+    where: { slug: "how-to-build-project-roadmap-that-works" },
     update: {
-      publishedAt: new Date('2025-01-20'),
+      publishedAt: new Date("2025-01-20"),
     },
     create: {
-      title: 'How to Build a Project Roadmap That Works',
-      slug: 'how-to-build-project-roadmap-that-works',
-      excerpt: 'A step-by-step guide to creating clear, realistic project roadmaps that align teams and stakeholders and keep delivery on track.',
+      title: "How to Build a Project Roadmap That Works",
+      slug: "how-to-build-project-roadmap-that-works",
+      excerpt:
+        "A step-by-step guide to creating clear, realistic project roadmaps that align teams and stakeholders and keep delivery on track.",
       content: `
 <p>A good project roadmap turns strategy into a shared plan. Here’s how to build one that actually works.</p>
 <h3>1. Start with outcomes</h3>
@@ -339,23 +503,25 @@ async function main() {
 <p>Revisit the roadmap every few weeks. Update dates and scope as you learn; treat it as a living plan, not a one-time document.</p>
 <p>With these steps, your roadmap becomes a useful tool for alignment and delivery.</p>
       `.trim(),
-      imageUrl: 'https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&q=80',
-      author: 'Amar Patil',
-      publishedAt: new Date('2025-01-20'),
+      imageUrl:
+        "https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&q=80",
+      author: "Amar Patil",
+      publishedAt: new Date("2025-01-20"),
     },
   });
-  console.log('Created blog post: How to Build a Project Roadmap That Works');
+  console.log("Created blog post: How to Build a Project Roadmap That Works");
 
   // Blog: learning roadmap post
   await prisma.blogPost.upsert({
-    where: { slug: 'web-development-learning-roadmap-2025' },
+    where: { slug: "web-development-learning-roadmap-2025" },
     update: {
-      publishedAt: new Date('2025-02-05'),
+      publishedAt: new Date("2025-02-05"),
     },
     create: {
-      title: 'Web Development Learning Roadmap 2025',
-      slug: 'web-development-learning-roadmap-2025',
-      excerpt: 'A structured path from basics to full-stack: HTML/CSS, JavaScript, React, Node, and deployment—with tips to stay on track.',
+      title: "Web Development Learning Roadmap 2025",
+      slug: "web-development-learning-roadmap-2025",
+      excerpt:
+        "A structured path from basics to full-stack: HTML/CSS, JavaScript, React, Node, and deployment—with tips to stay on track.",
       content: `
 <p>Learning web development can feel overwhelming. This roadmap gives you a clear order and focus.</p>
 <h3>Phase 1: Foundations</h3>
@@ -368,19 +534,20 @@ async function main() {
 <p>Deploy frontend and API (e.g. Vercel + Railway). Add CI, monitoring, and error handling. Ship a small full-stack project end to end.</p>
 <p>Move step by step, build small projects at each phase, and you’ll have a solid path from zero to employable.</p>
       `.trim(),
-      imageUrl: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80',
-      author: 'Amar Patil',
-      publishedAt: new Date('2025-02-05'),
+      imageUrl:
+        "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80",
+      author: "Amar Patil",
+      publishedAt: new Date("2025-02-05"),
     },
   });
-  console.log('Created blog post: Web Development Learning Roadmap 2025');
+  console.log("Created blog post: Web Development Learning Roadmap 2025");
 
   // Blog: personal portfolio post with inline images
-  const portfolioSlug = 'building-a-personal-developer-portfolio';
+  const portfolioSlug = "building-a-personal-developer-portfolio";
   const portfolioAdditionalImages = [
-    'https://images.unsplash.com/photo-1618477388954-7852f32655ec?w=800&q=80',
-    'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&q=80',
-    'https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=800&q=80',
+    "https://images.unsplash.com/photo-1618477388954-7852f32655ec?w=800&q=80",
+    "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&q=80",
+    "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=800&q=80",
   ];
   const portfolioContent = `
 <p>A personal portfolio site showcases your work, skills, and personality. Here’s how to build one that stands out.</p>
@@ -402,27 +569,31 @@ async function main() {
     update: {
       additionalImages: portfolioAdditionalImages,
       content: portfolioContent,
-      publishedAt: new Date('2025-02-20'),
+      publishedAt: new Date("2025-02-20"),
     },
     create: {
-      title: 'Building a Personal Developer Portfolio',
+      title: "Building a Personal Developer Portfolio",
       slug: portfolioSlug,
-      excerpt: 'How to build a portfolio site that showcases your projects and skills—from goals and stack to real work and sharing it with the world.',
+      excerpt:
+        "How to build a portfolio site that showcases your projects and skills—from goals and stack to real work and sharing it with the world.",
       content: portfolioContent,
-      imageUrl: 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&q=80',
+      imageUrl:
+        "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&q=80",
       additionalImages: portfolioAdditionalImages,
-      author: 'Amar Patil',
-      publishedAt: new Date('2025-02-20'),
+      author: "Amar Patil",
+      publishedAt: new Date("2025-02-20"),
     },
   });
-  console.log('Created blog post: Building a Personal Developer Portfolio (with inline images)');
+  console.log(
+    "Created blog post: Building a Personal Developer Portfolio (with inline images)",
+  );
 
   // Blog: global AI & work trends (today's topic)
-  const todaySlug = 'how-ai-is-changing-work-in-2026';
+  const todaySlug = "how-ai-is-changing-work-in-2026";
   const todayAdditionalImages = [
-    'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=800&q=80',
-    'https://images.unsplash.com/photo-1581090700227-1e37b190418e?w=800&q=80',
-    'https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80',
+    "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=800&q=80",
+    "https://images.unsplash.com/photo-1581090700227-1e37b190418e?w=800&q=80",
+    "https://images.unsplash.com/photo-1518770660439-4636190af475?w=800&q=80",
   ];
   const todayContent = `
 <p>AI is no longer a future trend—it’s a daily reality that’s reshaping how teams plan, build, and ship work across the world.</p>
@@ -455,27 +626,28 @@ async function main() {
     update: {
       content: todayContent,
       additionalImages: todayAdditionalImages,
-      publishedAt: new Date('2026-03-10'),
+      publishedAt: new Date("2026-03-10"),
     },
     create: {
-      title: 'How AI Is Changing Work in 2026',
+      title: "How AI Is Changing Work in 2026",
       slug: todaySlug,
-      excerpt: 'A practical look at how AI is reshaping day‑to‑day work around the world—from workflows and skills to how teams plan and ship.',
+      excerpt:
+        "A practical look at how AI is reshaping day‑to‑day work around the world—from workflows and skills to how teams plan and ship.",
       content: todayContent,
       imageUrl: todayAdditionalImages[0],
       additionalImages: todayAdditionalImages,
-      author: 'Amar Patil',
-      publishedAt: new Date('2026-03-10'),
+      author: "Amar Patil",
+      publishedAt: new Date("2026-03-10"),
     },
   });
-  console.log('Created blog post: How AI Is Changing Work in 2026');
+  console.log("Created blog post: How AI Is Changing Work in 2026");
 
   // Blog: Vibe Coding — hottest tech topic of March 2026
-  const vibeCodingSlug = 'vibe-coding-ai-agents-software-development-2026';
+  const vibeCodingSlug = "vibe-coding-ai-agents-software-development-2026";
   const vibeCodingAdditionalImages = [
-    'https://images.unsplash.com/photo-1607798748738-b15c40d33d57?w=800&q=80', // developer at glowing screen
-    'https://images.unsplash.com/photo-1555099962-4199c345e5dd?w=800&q=80',    // code on screen close-up
-    'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=800&q=80', // AI / robot concept
+    "https://images.unsplash.com/photo-1607798748738-b15c40d33d57?w=800&q=80", // developer at glowing screen
+    "https://images.unsplash.com/photo-1555099962-4199c345e5dd?w=800&q=80", // code on screen close-up
+    "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=800&q=80", // AI / robot concept
   ];
   const vibeCodingContent = `
 <p>It's March 2026, and the way we write software has fundamentally changed. A new style of development has taken over the industry — called <strong>vibe coding</strong> — where you describe what you want in plain English, and an AI agent writes, tests, and ships the code alongside you. This isn't autocomplete. This is a new programming paradigm.</p>
@@ -563,34 +735,40 @@ $ cursor "Add dark mode to the settings page.
   await prisma.blogPost.upsert({
     where: { slug: vibeCodingSlug },
     update: {
-      title: 'Vibe Coding in 2026: How AI Agents Are Rewriting Software Development',
-      excerpt: 'From Cursor to Claude Code to Devin — a deep dive into vibe coding, the AI-native development workflow that is reshaping how engineers write, review, and ship code in 2026.',
+      title:
+        "Vibe Coding in 2026: How AI Agents Are Rewriting Software Development",
+      excerpt:
+        "From Cursor to Claude Code to Devin — a deep dive into vibe coding, the AI-native development workflow that is reshaping how engineers write, review, and ship code in 2026.",
       content: vibeCodingContent,
-      imageUrl: 'https://images.unsplash.com/photo-1607798748738-b15c40d33d57?w=800&q=80',
+      imageUrl:
+        "https://images.unsplash.com/photo-1607798748738-b15c40d33d57?w=800&q=80",
       additionalImages: vibeCodingAdditionalImages,
-      publishedAt: new Date('2026-03-16'),
+      publishedAt: new Date("2026-03-16"),
     },
     create: {
-      title: 'Vibe Coding in 2026: How AI Agents Are Rewriting Software Development',
+      title:
+        "Vibe Coding in 2026: How AI Agents Are Rewriting Software Development",
       slug: vibeCodingSlug,
-      excerpt: 'From Cursor to Claude Code to Devin — a deep dive into vibe coding, the AI-native development workflow that is reshaping how engineers write, review, and ship code in 2026.',
+      excerpt:
+        "From Cursor to Claude Code to Devin — a deep dive into vibe coding, the AI-native development workflow that is reshaping how engineers write, review, and ship code in 2026.",
       content: vibeCodingContent,
-      imageUrl: 'https://images.unsplash.com/photo-1607798748738-b15c40d33d57?w=800&q=80',
+      imageUrl:
+        "https://images.unsplash.com/photo-1607798748738-b15c40d33d57?w=800&q=80",
       additionalImages: vibeCodingAdditionalImages,
-      author: 'Amar Patil',
-      publishedAt: new Date('2026-03-16'),
+      author: "Amar Patil",
+      publishedAt: new Date("2026-03-16"),
     },
   });
-  console.log('Created blog post: Vibe Coding in 2026');
+  console.log("Created blog post: Vibe Coding in 2026");
 
   // Blog: developer & DevOps (fixed date so it never collides with the next post on the same seed run)
-  const devOpsNewsSlug = 'developer-devops-top-priorities-pipelines-ai-2026';
-  const devOpsPublishedAt = new Date('2026-03-20');
+  const devOpsNewsSlug = "developer-devops-top-priorities-pipelines-ai-2026";
+  const devOpsPublishedAt = new Date("2026-03-20");
   const devOpsHeroImage =
-    'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&q=80';
+    "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&q=80";
   const devOpsAdditionalImages = [
-    'https://images.unsplash.com/photo-1551434678-e076c223a692?w=800&q=80',
-    'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&q=80',
+    "https://images.unsplash.com/photo-1551434678-e076c223a692?w=800&q=80",
+    "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&q=80",
   ];
   const devOpsContent = `
 <p>Across the industry, the biggest conversations for <strong>developers</strong> and <strong>DevOps / platform teams</strong> are converging on a few themes: shipping faster without breaking trust, securing the software supply chain, and folding AI into delivery pipelines in a controlled way. Here’s a practical snapshot you can use to align your team and your résumé.</p>
@@ -619,36 +797,39 @@ $ cursor "Add dark mode to the settings page.
   await prisma.blogPost.upsert({
     where: { slug: devOpsNewsSlug },
     update: {
-      title: 'Developer & DevOps in Focus: Pipelines, AI, and Platform Engineering',
+      title:
+        "Developer & DevOps in Focus: Pipelines, AI, and Platform Engineering",
       excerpt:
-        'What engineering and DevOps teams are prioritising globally: AI in the SDLC, platform engineering, supply-chain security, GitOps, and FinOps — with actions you can take this week.',
+        "What engineering and DevOps teams are prioritising globally: AI in the SDLC, platform engineering, supply-chain security, GitOps, and FinOps — with actions you can take this week.",
       content: devOpsContent,
       imageUrl: devOpsHeroImage,
       additionalImages: devOpsAdditionalImages,
       publishedAt: devOpsPublishedAt,
     },
     create: {
-      title: 'Developer & DevOps in Focus: Pipelines, AI, and Platform Engineering',
+      title:
+        "Developer & DevOps in Focus: Pipelines, AI, and Platform Engineering",
       slug: devOpsNewsSlug,
       excerpt:
-        'What engineering and DevOps teams are prioritising globally: AI in the SDLC, platform engineering, supply-chain security, GitOps, and FinOps — with actions you can take this week.',
+        "What engineering and DevOps teams are prioritising globally: AI in the SDLC, platform engineering, supply-chain security, GitOps, and FinOps — with actions you can take this week.",
       content: devOpsContent,
       imageUrl: devOpsHeroImage,
       additionalImages: devOpsAdditionalImages,
-      author: 'Amar Patil',
+      author: "Amar Patil",
       publishedAt: devOpsPublishedAt,
     },
   });
-  console.log('Created blog post: Developer & DevOps in Focus');
+  console.log("Created blog post: Developer & DevOps in Focus");
 
   // Blog: DevOps — AIOps, OpenTelemetry, and modern observability
-  const devOpsObservabilitySlug = 'aiops-opentelemetry-observability-devops-2026';
-  const devOpsObservabilityPublishedAt = new Date('2026-03-24'); // newer than Developer & DevOps post above
+  const devOpsObservabilitySlug =
+    "aiops-opentelemetry-observability-devops-2026";
+  const devOpsObservabilityPublishedAt = new Date("2026-03-24"); // newer than Developer & DevOps post above
   const devOpsObservabilityHeroImage =
-    'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80';
+    "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80";
   const devOpsObservabilityAdditionalImages = [
-    'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80',
-    'https://images.unsplash.com/photo-1504639725590-34d0984388bd?w=800&q=80',
+    "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80",
+    "https://images.unsplash.com/photo-1504639725590-34d0984388bd?w=800&q=80",
   ];
   const devOpsObservabilityContent = `
 <p>A strong current focus in DevOps is <strong>observability that actually helps you ship and sleep</strong> — not just more dashboards. Teams are converging on open standards, AI-assisted triage, and practices borrowed from SRE: SLOs, error budgets, and blameless postmortems.</p>
@@ -675,27 +856,150 @@ $ cursor "Add dark mode to the settings page.
   await prisma.blogPost.upsert({
     where: { slug: devOpsObservabilitySlug },
     update: {
-      title: 'AIOps, OpenTelemetry, and SLO-Driven Reliability',
+      title: "AIOps, OpenTelemetry, and SLO-Driven Reliability",
       excerpt:
-        'AI-assisted observability, OpenTelemetry, SLOs and error budgets, and eBPF are central to many DevOps conversations — with concrete steps your team can take this sprint.',
+        "AI-assisted observability, OpenTelemetry, SLOs and error budgets, and eBPF are central to many DevOps conversations — with concrete steps your team can take this sprint.",
       content: devOpsObservabilityContent,
       imageUrl: devOpsObservabilityHeroImage,
       additionalImages: devOpsObservabilityAdditionalImages,
       publishedAt: devOpsObservabilityPublishedAt,
     },
     create: {
-      title: 'AIOps, OpenTelemetry, and SLO-Driven Reliability',
+      title: "AIOps, OpenTelemetry, and SLO-Driven Reliability",
       slug: devOpsObservabilitySlug,
       excerpt:
-        'AI-assisted observability, OpenTelemetry, SLOs and error budgets, and eBPF are central to many DevOps conversations — with concrete steps your team can take this sprint.',
+        "AI-assisted observability, OpenTelemetry, SLOs and error budgets, and eBPF are central to many DevOps conversations — with concrete steps your team can take this sprint.",
       content: devOpsObservabilityContent,
       imageUrl: devOpsObservabilityHeroImage,
       additionalImages: devOpsObservabilityAdditionalImages,
-      author: 'Amar Patil',
+      author: "Amar Patil",
       publishedAt: devOpsObservabilityPublishedAt,
     },
   });
-  console.log('Created blog post: AIOps, OpenTelemetry, and SLO-Driven Reliability');
+  console.log(
+    "Created blog post: AIOps, OpenTelemetry, and SLO-Driven Reliability",
+  );
+
+  // Blog: coding & React ecosystem briefing (remove legacy slug row if re-seeding)
+  await prisma.blogPost.deleteMany({
+    where: { slug: "coding-react-daily-briefing-2026-03-30" },
+  });
+  const dailyBriefSlug = "react-javascript-ecosystem-briefing";
+  const dailyBriefPublishedAt = new Date("2026-03-30");
+  const dailyBriefHeroImage =
+    "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=800&q=80";
+  const dailyBriefAdditionalImages = [
+    "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&q=80",
+    "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=800&q=80",
+  ];
+  const dailyBriefContent = `
+<p>A quick briefing for developers on what’s moving in <strong>JavaScript</strong>, <strong>React</strong>, and adjacent tooling. Use it to prioritise learning and backlog work this week.</p>
+{{IMAGE_0}}
+<h3>1. Tooling: speed is the product</h3>
+<p>Build and dev performance keep improving across the stack. <strong>Vite</strong> continues to push faster cold starts and leaner production output; teams adopting <strong>Rolldown</strong>-style bundling report shorter CI times and happier laptops. On the full-stack side, recent <strong>Next.js</strong> releases have doubled down on <strong>Turbopack</strong>, faster Server Component payloads, and quicker <code>next dev</code> startup — worth reading the official release notes if you ship on App Router.</p>
+<p><strong>Takeaway:</strong> If your DX feels slow, audit <strong>Node version</strong>, <strong>lockfile</strong>, and whether you’re still on a legacy bundler path before rewriting features.</p>
+<h3>2. React: less ceremony, clearer data flow</h3>
+<p>The ecosystem is nudging us away from using <code>useEffect</code> as a default for “when X changes, do Y.” Prefer <strong>event handlers</strong>, <strong>derived state</strong>, and framework primitives (e.g. Server Actions, loaders) where they fit. The <strong>React Compiler</strong> story has matured: let the compiler memoise where it can, and keep your component trees easy to reason about.</p>
+<p><strong>Takeaway:</strong> For new features, ask: “Can this be <strong>derived</strong> or handled in the <strong>server layer</strong>?” before reaching for effects.</p>
+{{IMAGE_1}}
+<h3>3. AI + UI: streaming, agents, and guardrails</h3>
+<p>Product teams want chat, copilots, and summarisation inside React apps. The pattern that scales is <strong>streaming responses</strong> (SSE or similar), explicit loading and error boundaries, and <strong>server-side</strong> orchestration so API keys never touch the browser. “Agentic” coding tools (IDE assistants, CLI agents) are mainstream — the skill shift is <strong>spec clarity</strong> and <strong>review discipline</strong>, not typing speed.</p>
+<p><strong>Takeaway:</strong> Ship a thin vertical slice: one AI-backed flow with metrics (latency, cost per request, error rate) before expanding.</p>
+<h3>4. TypeScript &amp; APIs stay non-negotiable</h3>
+<p>End-to-end typing (<strong>tRPC</strong>, <strong>Zod</strong>, OpenAPI codegen) and strict TS settings still prevent the most expensive bugs. Pair that with dependency updates and supply-chain scanning in CI.</p>
+<h3>What to do next</h3>
+<ul>
+  <li>Skim your framework’s <strong>latest release notes</strong> (React, Next, Vite, or your meta-framework).</li>
+  <li>Pick <strong>one</strong> slow build or flaky test and time-box a fix.</li>
+  <li>If you use AI codegen, add or tighten a <strong>checklist</strong> for security and tests on generated PRs.</li>
+</ul>
+<p>This briefing is a snapshot, not financial or legal advice — verify versions against your own <code>package.json</code> and official docs before major upgrades.</p>
+  `.trim();
+
+  await prisma.blogPost.upsert({
+    where: { slug: dailyBriefSlug },
+    update: {
+      title: "React & JavaScript: Ecosystem Briefing",
+      excerpt:
+        "Faster tooling (Vite, Next/Turbopack), React patterns beyond useEffect, and shipping AI features safely in React apps.",
+      content: dailyBriefContent,
+      imageUrl: dailyBriefHeroImage,
+      additionalImages: dailyBriefAdditionalImages,
+      publishedAt: dailyBriefPublishedAt,
+    },
+    create: {
+      title: "React & JavaScript: Ecosystem Briefing",
+      slug: dailyBriefSlug,
+      excerpt:
+        "Faster tooling (Vite, Next/Turbopack), React patterns beyond useEffect, and shipping AI features safely in React apps.",
+      content: dailyBriefContent,
+      imageUrl: dailyBriefHeroImage,
+      additionalImages: dailyBriefAdditionalImages,
+      author: "Amar Patil",
+      publishedAt: dailyBriefPublishedAt,
+    },
+  });
+  console.log("Created blog post: React & JavaScript ecosystem briefing");
+
+  // Blog: today's ReactJS + Node.js tech news
+  const reactNodeTodaySlug = "react-nodejs-tech-news-2026-04-30";
+  const reactNodeTodayPublishedAt = new Date("2026-04-30");
+  const reactNodeTodayHeroImage =
+    "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=800&q=80";
+  const reactNodeTodayAdditionalImages = [
+    "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=800&q=80",
+    "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=800&q=80",
+    "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=800&q=80",
+  ];
+  const reactNodeTodayContent = `
+<p>Today’s developer conversation is centered on one practical goal: build faster with <strong>React</strong> on the frontend and <strong>Node.js</strong> on the backend while keeping apps stable, secure, and easy to scale.</p>
+{{IMAGE_0}}
+<h3>1. React teams are doubling down on performance-first UX</h3>
+<p>React projects are prioritizing lean bundles, route-level code splitting, and smarter data loading patterns. Teams are reducing unnecessary client-side effects and moving more heavy work to server boundaries where possible.</p>
+<p><strong>Why it matters:</strong> Faster first load and better Core Web Vitals directly improve user retention and conversion.</p>
+<h3>2. Node.js backend focus: API reliability and observability</h3>
+<p>Node.js services continue to grow in event-driven and API-heavy workloads. Teams are standardizing request validation, structured logging, and tracing to cut incident resolution time.</p>
+<p><strong>Why it matters:</strong> Better observability means quicker debugging, fewer production surprises, and more predictable releases.</p>
+{{IMAGE_1}}
+<h3>3. Full-stack TypeScript is the default for many teams</h3>
+<p>Across React + Node.js stacks, end-to-end typing with TypeScript, schema validation, and shared contracts is becoming the normal approach for reducing integration bugs between frontend and backend.</p>
+<h3>4. AI-assisted development is now workflow, not experiment</h3>
+<p>Developers are using AI coding assistants for boilerplate, test scaffolding, and refactors, but still enforcing human review for architecture, security-sensitive logic, and release decisions.</p>
+{{IMAGE_2}}
+<h3>5. Practical checklist for this week</h3>
+<ul>
+  <li>Audit one React page for render performance and bundle size.</li>
+  <li>Add request validation and consistent error responses in one Node.js API route.</li>
+  <li>Introduce or tighten shared TypeScript types between client and server.</li>
+  <li>Track one reliability metric (error rate, p95 latency, or failed deploys) in CI/CD.</li>
+</ul>
+<p>React + Node.js remains one of the most productive combinations in 2026. Teams that balance shipping speed with strong engineering guardrails are seeing the biggest gains.</p>
+  `.trim();
+
+  await prisma.blogPost.upsert({
+    where: { slug: reactNodeTodaySlug },
+    update: {
+      title: "Today in Tech: ReactJS + Node.js Trends Developers Should Watch",
+      excerpt:
+        "A concise daily briefing on current ReactJS and Node.js priorities: performance, observability, full-stack TypeScript, and practical AI-assisted delivery.",
+      content: reactNodeTodayContent,
+      imageUrl: reactNodeTodayHeroImage,
+      additionalImages: reactNodeTodayAdditionalImages,
+      publishedAt: reactNodeTodayPublishedAt,
+    },
+    create: {
+      title: "Today in Tech: ReactJS + Node.js Trends Developers Should Watch",
+      slug: reactNodeTodaySlug,
+      excerpt:
+        "A concise daily briefing on current ReactJS and Node.js priorities: performance, observability, full-stack TypeScript, and practical AI-assisted delivery.",
+      content: reactNodeTodayContent,
+      imageUrl: reactNodeTodayHeroImage,
+      additionalImages: reactNodeTodayAdditionalImages,
+      author: "Amar Patil",
+      publishedAt: reactNodeTodayPublishedAt,
+    },
+  });
+  console.log("Created blog post: Today in Tech (ReactJS + Node.js)");
 }
 
 main()
